@@ -1,0 +1,1176 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Unused terminals:
+
+    SEPARATOR
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> statement_list
+Rule 2     statement_list -> statement
+Rule 3     statement_list -> statement_list statement
+Rule 4     statement -> declaration
+Rule 5     statement -> assignment
+Rule 6     statement -> print_statement
+Rule 7     statement -> if_statement
+Rule 8     statement -> while_statement
+Rule 9     declaration -> DATA_TYPE IDENTIFIER STATEMENT_END
+Rule 10    declaration -> DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END
+Rule 11    assignment -> IDENTIFIER ASSIGN expression STATEMENT_END
+Rule 12    print_statement -> PRINT LPAREN expression RPAREN STATEMENT_END
+Rule 13    if_statement -> IF expression LCURLY statement_list RCURLY
+Rule 14    if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+Rule 15    while_statement -> WHILE expression LCURLY statement_list RCURLY
+Rule 16    expression -> expression PLUS term
+Rule 17    expression -> expression MINUS term
+Rule 18    expression -> expression GREATER term
+Rule 19    expression -> expression LESS term
+Rule 20    expression -> term
+Rule 21    expression -> CONSTANT
+Rule 22    expression -> LITERAL
+Rule 23    term -> term TIMES factor
+Rule 24    term -> term DIVIDE factor
+Rule 25    term -> factor
+Rule 26    factor -> NUMBER
+Rule 27    factor -> IDENTIFIER
+Rule 28    factor -> LITERAL
+Rule 29    factor -> LPAREN expression RPAREN
+
+Terminals, with rules where they appear
+
+ASSIGN               : 10 11
+CONSTANT             : 21
+DATA_TYPE            : 9 10
+DIVIDE               : 24
+ELSE                 : 14
+GREATER              : 18
+IDENTIFIER           : 9 10 11 27
+IF                   : 13 14
+LCURLY               : 13 14 14 15
+LESS                 : 19
+LITERAL              : 22 28
+LPAREN               : 12 29
+MINUS                : 17
+NUMBER               : 26
+PLUS                 : 16
+PRINT                : 12
+RCURLY               : 13 14 14 15
+RPAREN               : 12 29
+SEPARATOR            : 
+STATEMENT_END        : 9 10 11 12
+TIMES                : 23
+WHILE                : 15
+error                : 
+
+Nonterminals, with rules where they appear
+
+assignment           : 5
+declaration          : 4
+expression           : 10 11 12 13 14 15 16 17 18 19 29
+factor               : 23 24 25
+if_statement         : 7
+print_statement      : 6
+program              : 0
+statement            : 2 3
+statement_list       : 1 3 13 14 14 15
+term                 : 16 17 18 19 20 23 24
+while_statement      : 8
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . statement_list
+    (2) statement_list -> . statement
+    (3) statement_list -> . statement_list statement
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . print_statement
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) declaration -> . DATA_TYPE IDENTIFIER STATEMENT_END
+    (10) declaration -> . DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END
+    (11) assignment -> . IDENTIFIER ASSIGN expression STATEMENT_END
+    (12) print_statement -> . PRINT LPAREN expression RPAREN STATEMENT_END
+    (13) if_statement -> . IF expression LCURLY statement_list RCURLY
+    (14) if_statement -> . IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (15) while_statement -> . WHILE expression LCURLY statement_list RCURLY
+
+    DATA_TYPE       shift and go to state 9
+    IDENTIFIER      shift and go to state 10
+    PRINT           shift and go to state 11
+    IF              shift and go to state 12
+    WHILE           shift and go to state 13
+
+    program                        shift and go to state 1
+    statement_list                 shift and go to state 2
+    statement                      shift and go to state 3
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    print_statement                shift and go to state 6
+    if_statement                   shift and go to state 7
+    while_statement                shift and go to state 8
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> statement_list .
+    (3) statement_list -> statement_list . statement
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . print_statement
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) declaration -> . DATA_TYPE IDENTIFIER STATEMENT_END
+    (10) declaration -> . DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END
+    (11) assignment -> . IDENTIFIER ASSIGN expression STATEMENT_END
+    (12) print_statement -> . PRINT LPAREN expression RPAREN STATEMENT_END
+    (13) if_statement -> . IF expression LCURLY statement_list RCURLY
+    (14) if_statement -> . IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (15) while_statement -> . WHILE expression LCURLY statement_list RCURLY
+
+    $end            reduce using rule 1 (program -> statement_list .)
+    DATA_TYPE       shift and go to state 9
+    IDENTIFIER      shift and go to state 10
+    PRINT           shift and go to state 11
+    IF              shift and go to state 12
+    WHILE           shift and go to state 13
+
+    statement                      shift and go to state 14
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    print_statement                shift and go to state 6
+    if_statement                   shift and go to state 7
+    while_statement                shift and go to state 8
+
+state 3
+
+    (2) statement_list -> statement .
+
+    DATA_TYPE       reduce using rule 2 (statement_list -> statement .)
+    IDENTIFIER      reduce using rule 2 (statement_list -> statement .)
+    PRINT           reduce using rule 2 (statement_list -> statement .)
+    IF              reduce using rule 2 (statement_list -> statement .)
+    WHILE           reduce using rule 2 (statement_list -> statement .)
+    $end            reduce using rule 2 (statement_list -> statement .)
+    RCURLY          reduce using rule 2 (statement_list -> statement .)
+
+
+state 4
+
+    (4) statement -> declaration .
+
+    DATA_TYPE       reduce using rule 4 (statement -> declaration .)
+    IDENTIFIER      reduce using rule 4 (statement -> declaration .)
+    PRINT           reduce using rule 4 (statement -> declaration .)
+    IF              reduce using rule 4 (statement -> declaration .)
+    WHILE           reduce using rule 4 (statement -> declaration .)
+    $end            reduce using rule 4 (statement -> declaration .)
+    RCURLY          reduce using rule 4 (statement -> declaration .)
+
+
+state 5
+
+    (5) statement -> assignment .
+
+    DATA_TYPE       reduce using rule 5 (statement -> assignment .)
+    IDENTIFIER      reduce using rule 5 (statement -> assignment .)
+    PRINT           reduce using rule 5 (statement -> assignment .)
+    IF              reduce using rule 5 (statement -> assignment .)
+    WHILE           reduce using rule 5 (statement -> assignment .)
+    $end            reduce using rule 5 (statement -> assignment .)
+    RCURLY          reduce using rule 5 (statement -> assignment .)
+
+
+state 6
+
+    (6) statement -> print_statement .
+
+    DATA_TYPE       reduce using rule 6 (statement -> print_statement .)
+    IDENTIFIER      reduce using rule 6 (statement -> print_statement .)
+    PRINT           reduce using rule 6 (statement -> print_statement .)
+    IF              reduce using rule 6 (statement -> print_statement .)
+    WHILE           reduce using rule 6 (statement -> print_statement .)
+    $end            reduce using rule 6 (statement -> print_statement .)
+    RCURLY          reduce using rule 6 (statement -> print_statement .)
+
+
+state 7
+
+    (7) statement -> if_statement .
+
+    DATA_TYPE       reduce using rule 7 (statement -> if_statement .)
+    IDENTIFIER      reduce using rule 7 (statement -> if_statement .)
+    PRINT           reduce using rule 7 (statement -> if_statement .)
+    IF              reduce using rule 7 (statement -> if_statement .)
+    WHILE           reduce using rule 7 (statement -> if_statement .)
+    $end            reduce using rule 7 (statement -> if_statement .)
+    RCURLY          reduce using rule 7 (statement -> if_statement .)
+
+
+state 8
+
+    (8) statement -> while_statement .
+
+    DATA_TYPE       reduce using rule 8 (statement -> while_statement .)
+    IDENTIFIER      reduce using rule 8 (statement -> while_statement .)
+    PRINT           reduce using rule 8 (statement -> while_statement .)
+    IF              reduce using rule 8 (statement -> while_statement .)
+    WHILE           reduce using rule 8 (statement -> while_statement .)
+    $end            reduce using rule 8 (statement -> while_statement .)
+    RCURLY          reduce using rule 8 (statement -> while_statement .)
+
+
+state 9
+
+    (9) declaration -> DATA_TYPE . IDENTIFIER STATEMENT_END
+    (10) declaration -> DATA_TYPE . IDENTIFIER ASSIGN expression STATEMENT_END
+
+    IDENTIFIER      shift and go to state 15
+
+
+state 10
+
+    (11) assignment -> IDENTIFIER . ASSIGN expression STATEMENT_END
+
+    ASSIGN          shift and go to state 16
+
+
+state 11
+
+    (12) print_statement -> PRINT . LPAREN expression RPAREN STATEMENT_END
+
+    LPAREN          shift and go to state 17
+
+
+state 12
+
+    (13) if_statement -> IF . expression LCURLY statement_list RCURLY
+    (14) if_statement -> IF . expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (16) expression -> . expression PLUS term
+    (17) expression -> . expression MINUS term
+    (18) expression -> . expression GREATER term
+    (19) expression -> . expression LESS term
+    (20) expression -> . term
+    (21) expression -> . CONSTANT
+    (22) expression -> . LITERAL
+    (23) term -> . term TIMES factor
+    (24) term -> . term DIVIDE factor
+    (25) term -> . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    CONSTANT        shift and go to state 20
+    LITERAL         shift and go to state 21
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LPAREN          shift and go to state 25
+
+    expression                     shift and go to state 18
+    term                           shift and go to state 19
+    factor                         shift and go to state 22
+
+state 13
+
+    (15) while_statement -> WHILE . expression LCURLY statement_list RCURLY
+    (16) expression -> . expression PLUS term
+    (17) expression -> . expression MINUS term
+    (18) expression -> . expression GREATER term
+    (19) expression -> . expression LESS term
+    (20) expression -> . term
+    (21) expression -> . CONSTANT
+    (22) expression -> . LITERAL
+    (23) term -> . term TIMES factor
+    (24) term -> . term DIVIDE factor
+    (25) term -> . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    CONSTANT        shift and go to state 20
+    LITERAL         shift and go to state 21
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LPAREN          shift and go to state 25
+
+    expression                     shift and go to state 26
+    term                           shift and go to state 19
+    factor                         shift and go to state 22
+
+state 14
+
+    (3) statement_list -> statement_list statement .
+
+    DATA_TYPE       reduce using rule 3 (statement_list -> statement_list statement .)
+    IDENTIFIER      reduce using rule 3 (statement_list -> statement_list statement .)
+    PRINT           reduce using rule 3 (statement_list -> statement_list statement .)
+    IF              reduce using rule 3 (statement_list -> statement_list statement .)
+    WHILE           reduce using rule 3 (statement_list -> statement_list statement .)
+    $end            reduce using rule 3 (statement_list -> statement_list statement .)
+    RCURLY          reduce using rule 3 (statement_list -> statement_list statement .)
+
+
+state 15
+
+    (9) declaration -> DATA_TYPE IDENTIFIER . STATEMENT_END
+    (10) declaration -> DATA_TYPE IDENTIFIER . ASSIGN expression STATEMENT_END
+
+    STATEMENT_END   shift and go to state 27
+    ASSIGN          shift and go to state 28
+
+
+state 16
+
+    (11) assignment -> IDENTIFIER ASSIGN . expression STATEMENT_END
+    (16) expression -> . expression PLUS term
+    (17) expression -> . expression MINUS term
+    (18) expression -> . expression GREATER term
+    (19) expression -> . expression LESS term
+    (20) expression -> . term
+    (21) expression -> . CONSTANT
+    (22) expression -> . LITERAL
+    (23) term -> . term TIMES factor
+    (24) term -> . term DIVIDE factor
+    (25) term -> . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    CONSTANT        shift and go to state 20
+    LITERAL         shift and go to state 21
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LPAREN          shift and go to state 25
+
+    expression                     shift and go to state 29
+    term                           shift and go to state 19
+    factor                         shift and go to state 22
+
+state 17
+
+    (12) print_statement -> PRINT LPAREN . expression RPAREN STATEMENT_END
+    (16) expression -> . expression PLUS term
+    (17) expression -> . expression MINUS term
+    (18) expression -> . expression GREATER term
+    (19) expression -> . expression LESS term
+    (20) expression -> . term
+    (21) expression -> . CONSTANT
+    (22) expression -> . LITERAL
+    (23) term -> . term TIMES factor
+    (24) term -> . term DIVIDE factor
+    (25) term -> . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    CONSTANT        shift and go to state 20
+    LITERAL         shift and go to state 21
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LPAREN          shift and go to state 25
+
+    expression                     shift and go to state 30
+    term                           shift and go to state 19
+    factor                         shift and go to state 22
+
+state 18
+
+    (13) if_statement -> IF expression . LCURLY statement_list RCURLY
+    (14) if_statement -> IF expression . LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (16) expression -> expression . PLUS term
+    (17) expression -> expression . MINUS term
+    (18) expression -> expression . GREATER term
+    (19) expression -> expression . LESS term
+
+    LCURLY          shift and go to state 31
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    GREATER         shift and go to state 34
+    LESS            shift and go to state 35
+
+
+state 19
+
+    (20) expression -> term .
+    (23) term -> term . TIMES factor
+    (24) term -> term . DIVIDE factor
+
+    LCURLY          reduce using rule 20 (expression -> term .)
+    PLUS            reduce using rule 20 (expression -> term .)
+    MINUS           reduce using rule 20 (expression -> term .)
+    GREATER         reduce using rule 20 (expression -> term .)
+    LESS            reduce using rule 20 (expression -> term .)
+    STATEMENT_END   reduce using rule 20 (expression -> term .)
+    RPAREN          reduce using rule 20 (expression -> term .)
+    TIMES           shift and go to state 36
+    DIVIDE          shift and go to state 37
+
+
+state 20
+
+    (21) expression -> CONSTANT .
+
+    LCURLY          reduce using rule 21 (expression -> CONSTANT .)
+    PLUS            reduce using rule 21 (expression -> CONSTANT .)
+    MINUS           reduce using rule 21 (expression -> CONSTANT .)
+    GREATER         reduce using rule 21 (expression -> CONSTANT .)
+    LESS            reduce using rule 21 (expression -> CONSTANT .)
+    STATEMENT_END   reduce using rule 21 (expression -> CONSTANT .)
+    RPAREN          reduce using rule 21 (expression -> CONSTANT .)
+
+
+state 21
+
+    (22) expression -> LITERAL .
+    (28) factor -> LITERAL .
+
+  ! reduce/reduce conflict for LCURLY resolved using rule 22 (expression -> LITERAL .)
+  ! reduce/reduce conflict for PLUS resolved using rule 22 (expression -> LITERAL .)
+  ! reduce/reduce conflict for MINUS resolved using rule 22 (expression -> LITERAL .)
+  ! reduce/reduce conflict for GREATER resolved using rule 22 (expression -> LITERAL .)
+  ! reduce/reduce conflict for LESS resolved using rule 22 (expression -> LITERAL .)
+  ! reduce/reduce conflict for STATEMENT_END resolved using rule 22 (expression -> LITERAL .)
+  ! reduce/reduce conflict for RPAREN resolved using rule 22 (expression -> LITERAL .)
+    LCURLY          reduce using rule 22 (expression -> LITERAL .)
+    PLUS            reduce using rule 22 (expression -> LITERAL .)
+    MINUS           reduce using rule 22 (expression -> LITERAL .)
+    GREATER         reduce using rule 22 (expression -> LITERAL .)
+    LESS            reduce using rule 22 (expression -> LITERAL .)
+    STATEMENT_END   reduce using rule 22 (expression -> LITERAL .)
+    RPAREN          reduce using rule 22 (expression -> LITERAL .)
+    TIMES           reduce using rule 28 (factor -> LITERAL .)
+    DIVIDE          reduce using rule 28 (factor -> LITERAL .)
+
+  ! LCURLY          [ reduce using rule 28 (factor -> LITERAL .) ]
+  ! PLUS            [ reduce using rule 28 (factor -> LITERAL .) ]
+  ! MINUS           [ reduce using rule 28 (factor -> LITERAL .) ]
+  ! GREATER         [ reduce using rule 28 (factor -> LITERAL .) ]
+  ! LESS            [ reduce using rule 28 (factor -> LITERAL .) ]
+  ! STATEMENT_END   [ reduce using rule 28 (factor -> LITERAL .) ]
+  ! RPAREN          [ reduce using rule 28 (factor -> LITERAL .) ]
+
+
+state 22
+
+    (25) term -> factor .
+
+    TIMES           reduce using rule 25 (term -> factor .)
+    DIVIDE          reduce using rule 25 (term -> factor .)
+    LCURLY          reduce using rule 25 (term -> factor .)
+    PLUS            reduce using rule 25 (term -> factor .)
+    MINUS           reduce using rule 25 (term -> factor .)
+    GREATER         reduce using rule 25 (term -> factor .)
+    LESS            reduce using rule 25 (term -> factor .)
+    STATEMENT_END   reduce using rule 25 (term -> factor .)
+    RPAREN          reduce using rule 25 (term -> factor .)
+
+
+state 23
+
+    (26) factor -> NUMBER .
+
+    TIMES           reduce using rule 26 (factor -> NUMBER .)
+    DIVIDE          reduce using rule 26 (factor -> NUMBER .)
+    LCURLY          reduce using rule 26 (factor -> NUMBER .)
+    PLUS            reduce using rule 26 (factor -> NUMBER .)
+    MINUS           reduce using rule 26 (factor -> NUMBER .)
+    GREATER         reduce using rule 26 (factor -> NUMBER .)
+    LESS            reduce using rule 26 (factor -> NUMBER .)
+    STATEMENT_END   reduce using rule 26 (factor -> NUMBER .)
+    RPAREN          reduce using rule 26 (factor -> NUMBER .)
+
+
+state 24
+
+    (27) factor -> IDENTIFIER .
+
+    TIMES           reduce using rule 27 (factor -> IDENTIFIER .)
+    DIVIDE          reduce using rule 27 (factor -> IDENTIFIER .)
+    LCURLY          reduce using rule 27 (factor -> IDENTIFIER .)
+    PLUS            reduce using rule 27 (factor -> IDENTIFIER .)
+    MINUS           reduce using rule 27 (factor -> IDENTIFIER .)
+    GREATER         reduce using rule 27 (factor -> IDENTIFIER .)
+    LESS            reduce using rule 27 (factor -> IDENTIFIER .)
+    STATEMENT_END   reduce using rule 27 (factor -> IDENTIFIER .)
+    RPAREN          reduce using rule 27 (factor -> IDENTIFIER .)
+
+
+state 25
+
+    (29) factor -> LPAREN . expression RPAREN
+    (16) expression -> . expression PLUS term
+    (17) expression -> . expression MINUS term
+    (18) expression -> . expression GREATER term
+    (19) expression -> . expression LESS term
+    (20) expression -> . term
+    (21) expression -> . CONSTANT
+    (22) expression -> . LITERAL
+    (23) term -> . term TIMES factor
+    (24) term -> . term DIVIDE factor
+    (25) term -> . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    CONSTANT        shift and go to state 20
+    LITERAL         shift and go to state 21
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LPAREN          shift and go to state 25
+
+    expression                     shift and go to state 38
+    term                           shift and go to state 19
+    factor                         shift and go to state 22
+
+state 26
+
+    (15) while_statement -> WHILE expression . LCURLY statement_list RCURLY
+    (16) expression -> expression . PLUS term
+    (17) expression -> expression . MINUS term
+    (18) expression -> expression . GREATER term
+    (19) expression -> expression . LESS term
+
+    LCURLY          shift and go to state 39
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    GREATER         shift and go to state 34
+    LESS            shift and go to state 35
+
+
+state 27
+
+    (9) declaration -> DATA_TYPE IDENTIFIER STATEMENT_END .
+
+    DATA_TYPE       reduce using rule 9 (declaration -> DATA_TYPE IDENTIFIER STATEMENT_END .)
+    IDENTIFIER      reduce using rule 9 (declaration -> DATA_TYPE IDENTIFIER STATEMENT_END .)
+    PRINT           reduce using rule 9 (declaration -> DATA_TYPE IDENTIFIER STATEMENT_END .)
+    IF              reduce using rule 9 (declaration -> DATA_TYPE IDENTIFIER STATEMENT_END .)
+    WHILE           reduce using rule 9 (declaration -> DATA_TYPE IDENTIFIER STATEMENT_END .)
+    $end            reduce using rule 9 (declaration -> DATA_TYPE IDENTIFIER STATEMENT_END .)
+    RCURLY          reduce using rule 9 (declaration -> DATA_TYPE IDENTIFIER STATEMENT_END .)
+
+
+state 28
+
+    (10) declaration -> DATA_TYPE IDENTIFIER ASSIGN . expression STATEMENT_END
+    (16) expression -> . expression PLUS term
+    (17) expression -> . expression MINUS term
+    (18) expression -> . expression GREATER term
+    (19) expression -> . expression LESS term
+    (20) expression -> . term
+    (21) expression -> . CONSTANT
+    (22) expression -> . LITERAL
+    (23) term -> . term TIMES factor
+    (24) term -> . term DIVIDE factor
+    (25) term -> . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    CONSTANT        shift and go to state 20
+    LITERAL         shift and go to state 21
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LPAREN          shift and go to state 25
+
+    expression                     shift and go to state 40
+    term                           shift and go to state 19
+    factor                         shift and go to state 22
+
+state 29
+
+    (11) assignment -> IDENTIFIER ASSIGN expression . STATEMENT_END
+    (16) expression -> expression . PLUS term
+    (17) expression -> expression . MINUS term
+    (18) expression -> expression . GREATER term
+    (19) expression -> expression . LESS term
+
+    STATEMENT_END   shift and go to state 41
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    GREATER         shift and go to state 34
+    LESS            shift and go to state 35
+
+
+state 30
+
+    (12) print_statement -> PRINT LPAREN expression . RPAREN STATEMENT_END
+    (16) expression -> expression . PLUS term
+    (17) expression -> expression . MINUS term
+    (18) expression -> expression . GREATER term
+    (19) expression -> expression . LESS term
+
+    RPAREN          shift and go to state 42
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    GREATER         shift and go to state 34
+    LESS            shift and go to state 35
+
+
+state 31
+
+    (13) if_statement -> IF expression LCURLY . statement_list RCURLY
+    (14) if_statement -> IF expression LCURLY . statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (2) statement_list -> . statement
+    (3) statement_list -> . statement_list statement
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . print_statement
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) declaration -> . DATA_TYPE IDENTIFIER STATEMENT_END
+    (10) declaration -> . DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END
+    (11) assignment -> . IDENTIFIER ASSIGN expression STATEMENT_END
+    (12) print_statement -> . PRINT LPAREN expression RPAREN STATEMENT_END
+    (13) if_statement -> . IF expression LCURLY statement_list RCURLY
+    (14) if_statement -> . IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (15) while_statement -> . WHILE expression LCURLY statement_list RCURLY
+
+    DATA_TYPE       shift and go to state 9
+    IDENTIFIER      shift and go to state 10
+    PRINT           shift and go to state 11
+    IF              shift and go to state 12
+    WHILE           shift and go to state 13
+
+    statement_list                 shift and go to state 43
+    statement                      shift and go to state 3
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    print_statement                shift and go to state 6
+    if_statement                   shift and go to state 7
+    while_statement                shift and go to state 8
+
+state 32
+
+    (16) expression -> expression PLUS . term
+    (23) term -> . term TIMES factor
+    (24) term -> . term DIVIDE factor
+    (25) term -> . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LITERAL         shift and go to state 45
+    LPAREN          shift and go to state 25
+
+    term                           shift and go to state 44
+    factor                         shift and go to state 22
+
+state 33
+
+    (17) expression -> expression MINUS . term
+    (23) term -> . term TIMES factor
+    (24) term -> . term DIVIDE factor
+    (25) term -> . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LITERAL         shift and go to state 45
+    LPAREN          shift and go to state 25
+
+    term                           shift and go to state 46
+    factor                         shift and go to state 22
+
+state 34
+
+    (18) expression -> expression GREATER . term
+    (23) term -> . term TIMES factor
+    (24) term -> . term DIVIDE factor
+    (25) term -> . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LITERAL         shift and go to state 45
+    LPAREN          shift and go to state 25
+
+    term                           shift and go to state 47
+    factor                         shift and go to state 22
+
+state 35
+
+    (19) expression -> expression LESS . term
+    (23) term -> . term TIMES factor
+    (24) term -> . term DIVIDE factor
+    (25) term -> . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LITERAL         shift and go to state 45
+    LPAREN          shift and go to state 25
+
+    term                           shift and go to state 48
+    factor                         shift and go to state 22
+
+state 36
+
+    (23) term -> term TIMES . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LITERAL         shift and go to state 45
+    LPAREN          shift and go to state 25
+
+    factor                         shift and go to state 49
+
+state 37
+
+    (24) term -> term DIVIDE . factor
+    (26) factor -> . NUMBER
+    (27) factor -> . IDENTIFIER
+    (28) factor -> . LITERAL
+    (29) factor -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 23
+    IDENTIFIER      shift and go to state 24
+    LITERAL         shift and go to state 45
+    LPAREN          shift and go to state 25
+
+    factor                         shift and go to state 50
+
+state 38
+
+    (29) factor -> LPAREN expression . RPAREN
+    (16) expression -> expression . PLUS term
+    (17) expression -> expression . MINUS term
+    (18) expression -> expression . GREATER term
+    (19) expression -> expression . LESS term
+
+    RPAREN          shift and go to state 51
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    GREATER         shift and go to state 34
+    LESS            shift and go to state 35
+
+
+state 39
+
+    (15) while_statement -> WHILE expression LCURLY . statement_list RCURLY
+    (2) statement_list -> . statement
+    (3) statement_list -> . statement_list statement
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . print_statement
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) declaration -> . DATA_TYPE IDENTIFIER STATEMENT_END
+    (10) declaration -> . DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END
+    (11) assignment -> . IDENTIFIER ASSIGN expression STATEMENT_END
+    (12) print_statement -> . PRINT LPAREN expression RPAREN STATEMENT_END
+    (13) if_statement -> . IF expression LCURLY statement_list RCURLY
+    (14) if_statement -> . IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (15) while_statement -> . WHILE expression LCURLY statement_list RCURLY
+
+    DATA_TYPE       shift and go to state 9
+    IDENTIFIER      shift and go to state 10
+    PRINT           shift and go to state 11
+    IF              shift and go to state 12
+    WHILE           shift and go to state 13
+
+    statement_list                 shift and go to state 52
+    statement                      shift and go to state 3
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    print_statement                shift and go to state 6
+    if_statement                   shift and go to state 7
+    while_statement                shift and go to state 8
+
+state 40
+
+    (10) declaration -> DATA_TYPE IDENTIFIER ASSIGN expression . STATEMENT_END
+    (16) expression -> expression . PLUS term
+    (17) expression -> expression . MINUS term
+    (18) expression -> expression . GREATER term
+    (19) expression -> expression . LESS term
+
+    STATEMENT_END   shift and go to state 53
+    PLUS            shift and go to state 32
+    MINUS           shift and go to state 33
+    GREATER         shift and go to state 34
+    LESS            shift and go to state 35
+
+
+state 41
+
+    (11) assignment -> IDENTIFIER ASSIGN expression STATEMENT_END .
+
+    DATA_TYPE       reduce using rule 11 (assignment -> IDENTIFIER ASSIGN expression STATEMENT_END .)
+    IDENTIFIER      reduce using rule 11 (assignment -> IDENTIFIER ASSIGN expression STATEMENT_END .)
+    PRINT           reduce using rule 11 (assignment -> IDENTIFIER ASSIGN expression STATEMENT_END .)
+    IF              reduce using rule 11 (assignment -> IDENTIFIER ASSIGN expression STATEMENT_END .)
+    WHILE           reduce using rule 11 (assignment -> IDENTIFIER ASSIGN expression STATEMENT_END .)
+    $end            reduce using rule 11 (assignment -> IDENTIFIER ASSIGN expression STATEMENT_END .)
+    RCURLY          reduce using rule 11 (assignment -> IDENTIFIER ASSIGN expression STATEMENT_END .)
+
+
+state 42
+
+    (12) print_statement -> PRINT LPAREN expression RPAREN . STATEMENT_END
+
+    STATEMENT_END   shift and go to state 54
+
+
+state 43
+
+    (13) if_statement -> IF expression LCURLY statement_list . RCURLY
+    (14) if_statement -> IF expression LCURLY statement_list . RCURLY ELSE LCURLY statement_list RCURLY
+    (3) statement_list -> statement_list . statement
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . print_statement
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) declaration -> . DATA_TYPE IDENTIFIER STATEMENT_END
+    (10) declaration -> . DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END
+    (11) assignment -> . IDENTIFIER ASSIGN expression STATEMENT_END
+    (12) print_statement -> . PRINT LPAREN expression RPAREN STATEMENT_END
+    (13) if_statement -> . IF expression LCURLY statement_list RCURLY
+    (14) if_statement -> . IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (15) while_statement -> . WHILE expression LCURLY statement_list RCURLY
+
+    RCURLY          shift and go to state 55
+    DATA_TYPE       shift and go to state 9
+    IDENTIFIER      shift and go to state 10
+    PRINT           shift and go to state 11
+    IF              shift and go to state 12
+    WHILE           shift and go to state 13
+
+    statement                      shift and go to state 14
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    print_statement                shift and go to state 6
+    if_statement                   shift and go to state 7
+    while_statement                shift and go to state 8
+
+state 44
+
+    (16) expression -> expression PLUS term .
+    (23) term -> term . TIMES factor
+    (24) term -> term . DIVIDE factor
+
+    LCURLY          reduce using rule 16 (expression -> expression PLUS term .)
+    PLUS            reduce using rule 16 (expression -> expression PLUS term .)
+    MINUS           reduce using rule 16 (expression -> expression PLUS term .)
+    GREATER         reduce using rule 16 (expression -> expression PLUS term .)
+    LESS            reduce using rule 16 (expression -> expression PLUS term .)
+    STATEMENT_END   reduce using rule 16 (expression -> expression PLUS term .)
+    RPAREN          reduce using rule 16 (expression -> expression PLUS term .)
+    TIMES           shift and go to state 36
+    DIVIDE          shift and go to state 37
+
+
+state 45
+
+    (28) factor -> LITERAL .
+
+    TIMES           reduce using rule 28 (factor -> LITERAL .)
+    DIVIDE          reduce using rule 28 (factor -> LITERAL .)
+    LCURLY          reduce using rule 28 (factor -> LITERAL .)
+    PLUS            reduce using rule 28 (factor -> LITERAL .)
+    MINUS           reduce using rule 28 (factor -> LITERAL .)
+    GREATER         reduce using rule 28 (factor -> LITERAL .)
+    LESS            reduce using rule 28 (factor -> LITERAL .)
+    STATEMENT_END   reduce using rule 28 (factor -> LITERAL .)
+    RPAREN          reduce using rule 28 (factor -> LITERAL .)
+
+
+state 46
+
+    (17) expression -> expression MINUS term .
+    (23) term -> term . TIMES factor
+    (24) term -> term . DIVIDE factor
+
+    LCURLY          reduce using rule 17 (expression -> expression MINUS term .)
+    PLUS            reduce using rule 17 (expression -> expression MINUS term .)
+    MINUS           reduce using rule 17 (expression -> expression MINUS term .)
+    GREATER         reduce using rule 17 (expression -> expression MINUS term .)
+    LESS            reduce using rule 17 (expression -> expression MINUS term .)
+    STATEMENT_END   reduce using rule 17 (expression -> expression MINUS term .)
+    RPAREN          reduce using rule 17 (expression -> expression MINUS term .)
+    TIMES           shift and go to state 36
+    DIVIDE          shift and go to state 37
+
+
+state 47
+
+    (18) expression -> expression GREATER term .
+    (23) term -> term . TIMES factor
+    (24) term -> term . DIVIDE factor
+
+    LCURLY          reduce using rule 18 (expression -> expression GREATER term .)
+    PLUS            reduce using rule 18 (expression -> expression GREATER term .)
+    MINUS           reduce using rule 18 (expression -> expression GREATER term .)
+    GREATER         reduce using rule 18 (expression -> expression GREATER term .)
+    LESS            reduce using rule 18 (expression -> expression GREATER term .)
+    STATEMENT_END   reduce using rule 18 (expression -> expression GREATER term .)
+    RPAREN          reduce using rule 18 (expression -> expression GREATER term .)
+    TIMES           shift and go to state 36
+    DIVIDE          shift and go to state 37
+
+
+state 48
+
+    (19) expression -> expression LESS term .
+    (23) term -> term . TIMES factor
+    (24) term -> term . DIVIDE factor
+
+    LCURLY          reduce using rule 19 (expression -> expression LESS term .)
+    PLUS            reduce using rule 19 (expression -> expression LESS term .)
+    MINUS           reduce using rule 19 (expression -> expression LESS term .)
+    GREATER         reduce using rule 19 (expression -> expression LESS term .)
+    LESS            reduce using rule 19 (expression -> expression LESS term .)
+    STATEMENT_END   reduce using rule 19 (expression -> expression LESS term .)
+    RPAREN          reduce using rule 19 (expression -> expression LESS term .)
+    TIMES           shift and go to state 36
+    DIVIDE          shift and go to state 37
+
+
+state 49
+
+    (23) term -> term TIMES factor .
+
+    TIMES           reduce using rule 23 (term -> term TIMES factor .)
+    DIVIDE          reduce using rule 23 (term -> term TIMES factor .)
+    LCURLY          reduce using rule 23 (term -> term TIMES factor .)
+    PLUS            reduce using rule 23 (term -> term TIMES factor .)
+    MINUS           reduce using rule 23 (term -> term TIMES factor .)
+    GREATER         reduce using rule 23 (term -> term TIMES factor .)
+    LESS            reduce using rule 23 (term -> term TIMES factor .)
+    STATEMENT_END   reduce using rule 23 (term -> term TIMES factor .)
+    RPAREN          reduce using rule 23 (term -> term TIMES factor .)
+
+
+state 50
+
+    (24) term -> term DIVIDE factor .
+
+    TIMES           reduce using rule 24 (term -> term DIVIDE factor .)
+    DIVIDE          reduce using rule 24 (term -> term DIVIDE factor .)
+    LCURLY          reduce using rule 24 (term -> term DIVIDE factor .)
+    PLUS            reduce using rule 24 (term -> term DIVIDE factor .)
+    MINUS           reduce using rule 24 (term -> term DIVIDE factor .)
+    GREATER         reduce using rule 24 (term -> term DIVIDE factor .)
+    LESS            reduce using rule 24 (term -> term DIVIDE factor .)
+    STATEMENT_END   reduce using rule 24 (term -> term DIVIDE factor .)
+    RPAREN          reduce using rule 24 (term -> term DIVIDE factor .)
+
+
+state 51
+
+    (29) factor -> LPAREN expression RPAREN .
+
+    TIMES           reduce using rule 29 (factor -> LPAREN expression RPAREN .)
+    DIVIDE          reduce using rule 29 (factor -> LPAREN expression RPAREN .)
+    LCURLY          reduce using rule 29 (factor -> LPAREN expression RPAREN .)
+    PLUS            reduce using rule 29 (factor -> LPAREN expression RPAREN .)
+    MINUS           reduce using rule 29 (factor -> LPAREN expression RPAREN .)
+    GREATER         reduce using rule 29 (factor -> LPAREN expression RPAREN .)
+    LESS            reduce using rule 29 (factor -> LPAREN expression RPAREN .)
+    STATEMENT_END   reduce using rule 29 (factor -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 29 (factor -> LPAREN expression RPAREN .)
+
+
+state 52
+
+    (15) while_statement -> WHILE expression LCURLY statement_list . RCURLY
+    (3) statement_list -> statement_list . statement
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . print_statement
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) declaration -> . DATA_TYPE IDENTIFIER STATEMENT_END
+    (10) declaration -> . DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END
+    (11) assignment -> . IDENTIFIER ASSIGN expression STATEMENT_END
+    (12) print_statement -> . PRINT LPAREN expression RPAREN STATEMENT_END
+    (13) if_statement -> . IF expression LCURLY statement_list RCURLY
+    (14) if_statement -> . IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (15) while_statement -> . WHILE expression LCURLY statement_list RCURLY
+
+    RCURLY          shift and go to state 56
+    DATA_TYPE       shift and go to state 9
+    IDENTIFIER      shift and go to state 10
+    PRINT           shift and go to state 11
+    IF              shift and go to state 12
+    WHILE           shift and go to state 13
+
+    statement                      shift and go to state 14
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    print_statement                shift and go to state 6
+    if_statement                   shift and go to state 7
+    while_statement                shift and go to state 8
+
+state 53
+
+    (10) declaration -> DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END .
+
+    DATA_TYPE       reduce using rule 10 (declaration -> DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END .)
+    IDENTIFIER      reduce using rule 10 (declaration -> DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END .)
+    PRINT           reduce using rule 10 (declaration -> DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END .)
+    IF              reduce using rule 10 (declaration -> DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END .)
+    WHILE           reduce using rule 10 (declaration -> DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END .)
+    $end            reduce using rule 10 (declaration -> DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END .)
+    RCURLY          reduce using rule 10 (declaration -> DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END .)
+
+
+state 54
+
+    (12) print_statement -> PRINT LPAREN expression RPAREN STATEMENT_END .
+
+    DATA_TYPE       reduce using rule 12 (print_statement -> PRINT LPAREN expression RPAREN STATEMENT_END .)
+    IDENTIFIER      reduce using rule 12 (print_statement -> PRINT LPAREN expression RPAREN STATEMENT_END .)
+    PRINT           reduce using rule 12 (print_statement -> PRINT LPAREN expression RPAREN STATEMENT_END .)
+    IF              reduce using rule 12 (print_statement -> PRINT LPAREN expression RPAREN STATEMENT_END .)
+    WHILE           reduce using rule 12 (print_statement -> PRINT LPAREN expression RPAREN STATEMENT_END .)
+    $end            reduce using rule 12 (print_statement -> PRINT LPAREN expression RPAREN STATEMENT_END .)
+    RCURLY          reduce using rule 12 (print_statement -> PRINT LPAREN expression RPAREN STATEMENT_END .)
+
+
+state 55
+
+    (13) if_statement -> IF expression LCURLY statement_list RCURLY .
+    (14) if_statement -> IF expression LCURLY statement_list RCURLY . ELSE LCURLY statement_list RCURLY
+
+    DATA_TYPE       reduce using rule 13 (if_statement -> IF expression LCURLY statement_list RCURLY .)
+    IDENTIFIER      reduce using rule 13 (if_statement -> IF expression LCURLY statement_list RCURLY .)
+    PRINT           reduce using rule 13 (if_statement -> IF expression LCURLY statement_list RCURLY .)
+    IF              reduce using rule 13 (if_statement -> IF expression LCURLY statement_list RCURLY .)
+    WHILE           reduce using rule 13 (if_statement -> IF expression LCURLY statement_list RCURLY .)
+    $end            reduce using rule 13 (if_statement -> IF expression LCURLY statement_list RCURLY .)
+    RCURLY          reduce using rule 13 (if_statement -> IF expression LCURLY statement_list RCURLY .)
+    ELSE            shift and go to state 57
+
+
+state 56
+
+    (15) while_statement -> WHILE expression LCURLY statement_list RCURLY .
+
+    DATA_TYPE       reduce using rule 15 (while_statement -> WHILE expression LCURLY statement_list RCURLY .)
+    IDENTIFIER      reduce using rule 15 (while_statement -> WHILE expression LCURLY statement_list RCURLY .)
+    PRINT           reduce using rule 15 (while_statement -> WHILE expression LCURLY statement_list RCURLY .)
+    IF              reduce using rule 15 (while_statement -> WHILE expression LCURLY statement_list RCURLY .)
+    WHILE           reduce using rule 15 (while_statement -> WHILE expression LCURLY statement_list RCURLY .)
+    $end            reduce using rule 15 (while_statement -> WHILE expression LCURLY statement_list RCURLY .)
+    RCURLY          reduce using rule 15 (while_statement -> WHILE expression LCURLY statement_list RCURLY .)
+
+
+state 57
+
+    (14) if_statement -> IF expression LCURLY statement_list RCURLY ELSE . LCURLY statement_list RCURLY
+
+    LCURLY          shift and go to state 58
+
+
+state 58
+
+    (14) if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY . statement_list RCURLY
+    (2) statement_list -> . statement
+    (3) statement_list -> . statement_list statement
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . print_statement
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) declaration -> . DATA_TYPE IDENTIFIER STATEMENT_END
+    (10) declaration -> . DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END
+    (11) assignment -> . IDENTIFIER ASSIGN expression STATEMENT_END
+    (12) print_statement -> . PRINT LPAREN expression RPAREN STATEMENT_END
+    (13) if_statement -> . IF expression LCURLY statement_list RCURLY
+    (14) if_statement -> . IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (15) while_statement -> . WHILE expression LCURLY statement_list RCURLY
+
+    DATA_TYPE       shift and go to state 9
+    IDENTIFIER      shift and go to state 10
+    PRINT           shift and go to state 11
+    IF              shift and go to state 12
+    WHILE           shift and go to state 13
+
+    statement_list                 shift and go to state 59
+    statement                      shift and go to state 3
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    print_statement                shift and go to state 6
+    if_statement                   shift and go to state 7
+    while_statement                shift and go to state 8
+
+state 59
+
+    (14) if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list . RCURLY
+    (3) statement_list -> statement_list . statement
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . print_statement
+    (7) statement -> . if_statement
+    (8) statement -> . while_statement
+    (9) declaration -> . DATA_TYPE IDENTIFIER STATEMENT_END
+    (10) declaration -> . DATA_TYPE IDENTIFIER ASSIGN expression STATEMENT_END
+    (11) assignment -> . IDENTIFIER ASSIGN expression STATEMENT_END
+    (12) print_statement -> . PRINT LPAREN expression RPAREN STATEMENT_END
+    (13) if_statement -> . IF expression LCURLY statement_list RCURLY
+    (14) if_statement -> . IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY
+    (15) while_statement -> . WHILE expression LCURLY statement_list RCURLY
+
+    RCURLY          shift and go to state 60
+    DATA_TYPE       shift and go to state 9
+    IDENTIFIER      shift and go to state 10
+    PRINT           shift and go to state 11
+    IF              shift and go to state 12
+    WHILE           shift and go to state 13
+
+    statement                      shift and go to state 14
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    print_statement                shift and go to state 6
+    if_statement                   shift and go to state 7
+    while_statement                shift and go to state 8
+
+state 60
+
+    (14) if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY .
+
+    DATA_TYPE       reduce using rule 14 (if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY .)
+    IDENTIFIER      reduce using rule 14 (if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY .)
+    PRINT           reduce using rule 14 (if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY .)
+    IF              reduce using rule 14 (if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY .)
+    WHILE           reduce using rule 14 (if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY .)
+    $end            reduce using rule 14 (if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY .)
+    RCURLY          reduce using rule 14 (if_statement -> IF expression LCURLY statement_list RCURLY ELSE LCURLY statement_list RCURLY .)
+
+WARNING: 
+WARNING: Conflicts:
+WARNING: 
+WARNING: reduce/reduce conflict in state 21 resolved using rule (expression -> LITERAL)
+WARNING: rejected rule (factor -> LITERAL) in state 21
